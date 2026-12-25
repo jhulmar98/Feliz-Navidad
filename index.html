@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b24">
+
+  <title>Un mensaje para ti 🎄</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <div id="nieve" aria-hidden="true"></div>
+
+  <main class="tarjeta">
+    <span class="estrella" aria-hidden="true">⭐</span>
+
+    <p class="subtitulo">Un deseo especial para ti</p>
+    <h1>¡Feliz Navidad!</h1>
+
+    <div class="arbol" aria-hidden="true">🎄</div>
+
+    <p class="mensaje">
+      Que esta Navidad llene tu hogar de amor,
+      tu corazón de alegría y tu vida de momentos inolvidables.
+    </p>
+
+    <button
+      id="boton-sorpresa"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="regalo-modal"
+    >
+      Haz clic, es para ti 🤍 💌
+    </button>
+  </main>
+
+  <!-- Ventana del mensaje -->
+  <dialog
+    id="regalo-modal"
+    class="regalo-modal"
+    aria-labelledby="titulo-regalo"
+  >
+    <div class="regalo-contenido">
+      <button
+        id="cerrar-regalo"
+        class="cerrar-regalo"
+        type="button"
+        aria-label="Cerrar mensaje"
+        autofocus
+      >
+        ✕
+      </button>
+
+      <div id="destellos" class="destellos" aria-hidden="true"></div>
+
+      <!-- Primera escena: caja que se abre -->
+      <section id="escena-regalo" class="escena-regalo">
+        <p class="subtitulo">Hecho con mucho cariño</p>
+
+        <h2 id="titulo-regalo">Este mensaje es para ti</h2>
+
+        <div id="caja-regalo" class="caja-regalo" aria-hidden="true">
+          <div class="caja-resplandor"></div>
+
+          <div class="caja-tapa">
+            <span class="lazo lazo-izquierdo"></span>
+            <span class="lazo lazo-derecho"></span>
+            <span class="lazo-centro"></span>
+          </div>
+
+          <div class="caja-base">
+            <span class="caja-cinta"></span>
+          </div>
+        </div>
+
+        <p id="estado-regalo" class="estado-regalo" role="status">
+          Un poquito de magia está por comenzar…
+        </p>
+      </section>
+
+      <!-- Segunda escena: carta -->
+      <section
+        id="carta-navidad"
+        class="carta-navidad"
+        aria-labelledby="titulo-carta"
+        hidden
+      >
+        <span class="carta-icono" aria-hidden="true">💌</span>
+
+        <p class="subtitulo">Señorita bonita</p>
+
+        <h2 id="titulo-carta" tabindex="-1">
+          Hay regalos que no caben en una caja…
+        </h2>
+
+        <div class="carta-texto">
+          <p>
+            Como los momentos que compartimos,
+            las sonrisas que me regalaste y la suerte
+            de haberte conocido.
+          </p>
+
+          <p>
+            Esta Navidad solo quiero que estés bien, que
+            rías mucho y que la pases rodeada de quienes te hacen feliz.
+          </p>
+
+          <p>
+            Aunque ya no trabajemos juntos y la vida nos haya distanciado
+            un poco, sigues ocupando un lugar bonito en mi historia.
+            Ojalá todavía nos queden recuerdos por crear.
+          </p>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <div id="celebracion" aria-hidden="true"></div>
+</body>
+</html>

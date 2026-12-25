@@ -1,0 +1,567 @@
+@import url("https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --verde: #102b24;
+  --dorado: #f8d477;
+  --crema: #fff8e7;
+  --rojo: #bd3545;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  overflow-x: hidden;
+  font-family: "Poppins", sans-serif;
+  color: var(--crema);
+  background:
+    radial-gradient(ellipse at top, #285b46, transparent 65%),
+    linear-gradient(150deg, var(--verde), #071812);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 5px;
+}
+
+#nieve,
+#celebracion {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Tarjeta principal */
+
+.tarjeta {
+  position: relative;
+  width: min(100%, 580px);
+  padding: 40px 32px;
+  text-align: center;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(248 212 119 / 35%);
+  border-radius: 28px;
+  box-shadow: 0 24px 70px rgb(0 0 0 / 30%);
+  backdrop-filter: blur(10px);
+}
+
+.estrella {
+  display: inline-block;
+  font-size: 42px;
+  filter: drop-shadow(0 0 16px rgb(248 212 119 / 60%));
+  animation: brillar 3s ease-in-out infinite;
+}
+
+.subtitulo {
+  margin: 20px 0 10px;
+  color: var(--dorado);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: clamp(48px, 10vw, 76px);
+  line-height: 1.15;
+  color: var(--dorado);
+  text-shadow: 0 4px 24px rgb(248 212 119 / 15%);
+}
+
+.arbol {
+  margin: 20px 0;
+  font-size: 100px;
+  line-height: 1.3;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 25%));
+}
+
+.mensaje,
+.deseo {
+  max-width: 440px;
+  margin: 0 auto 18px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.deseo {
+  color: #c9d9ce;
+  font-size: 14px;
+}
+
+#boton-sorpresa,
+.boton-deseo {
+  border: none;
+  border-radius: 999px;
+  padding: 16px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+#boton-sorpresa {
+  margin-top: 10px;
+  color: #fff;
+  background: linear-gradient(135deg, #d84848, #ab242e);
+  box-shadow: 0 8px 24px rgb(171 36 46 / 30%);
+}
+
+#boton-sorpresa:hover,
+.boton-deseo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+}
+
+#boton-sorpresa:active,
+.boton-deseo:active {
+  transform: translateY(0);
+}
+
+.firma {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  color: #c9d9ce;
+  font-size: 13px;
+}
+
+/* Ventana del regalo */
+
+.regalo-modal {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: var(--crema);
+  background: #14382d;
+  border: 1px solid rgb(248 212 119 / 45%);
+  border-radius: 28px;
+  box-shadow:
+    0 30px 100px rgb(0 0 0 / 55%),
+    0 0 60px rgb(248 212 119 / 8%);
+  scrollbar-width: thin;
+  scrollbar-color: #9e8751 #14382d;
+}
+
+.regalo-modal[open] {
+  animation: abrir-modal 400ms ease-out;
+}
+
+.regalo-modal::backdrop {
+  background: rgb(2 12 9 / 80%);
+  backdrop-filter: blur(8px);
+  animation: aparecer 400ms ease-out;
+}
+
+.regalo-contenido {
+  position: relative;
+  isolation: isolate;
+  padding: 56px 36px 36px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 0,
+      rgb(248 212 119 / 12%),
+      transparent 55%
+    );
+}
+
+.cerrar-regalo {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 50%;
+  color: var(--crema);
+  background: rgb(0 0 0 / 15%);
+  font-size: 18px;
+  transition: background 200ms ease;
+}
+
+.cerrar-regalo:hover {
+  background: rgb(255 255 255 / 15%);
+}
+
+.destellos {
+  pointer-events: none;
+}
+
+/* Primera escena */
+
+.escena-regalo {
+  display: flex;
+  min-height: 390px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.escena-regalo .subtitulo {
+  margin-top: 0;
+}
+
+#titulo-regalo {
+  margin: 0;
+  font-family: "Mountains of Christmas", Georgia, serif;
+  font-size: clamp(32px, 7vw, 46px);
+  color: var(--dorado);
+}
+
+.estado-regalo {
+  position: relative;
+  margin: 24px 0 0;
+  color: #d8e4da;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Caja y lazo */
+
+.caja-regalo {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin-top: 50px;
+}
+
+.caja-resplandor {
+  position: absolute;
+  inset: -45px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(248 212 119 / 30%),
+    transparent 65%
+  );
+  animation: brillar 2.5s ease-in-out infinite;
+}
+
+.caja-base {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 160px;
+  height: 130px;
+  overflow: hidden;
+  border-radius: 0 0 12px 12px;
+  background:
+    radial-gradient(
+      circle,
+      rgb(255 255 255 / 16%) 2px,
+      transparent 3px
+    ) 0 0 / 22px 22px,
+    linear-gradient(110deg, #d64b59, #a52439);
+  box-shadow:
+    inset -12px 0 20px rgb(90 9 25 / 20%),
+    0 18px 32px rgb(0 0 0 / 25%);
+}
+
+.caja-cinta {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 32px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #d9a840, #ffe7a1, #dfb34f);
+}
+
+.caja-tapa {
+  position: absolute;
+  top: 33px;
+  left: 0;
+  z-index: 2;
+  width: 180px;
+  height: 36px;
+  border-radius: 6px;
+  background: linear-gradient(110deg, #e65c68, #b52d42);
+  box-shadow: 0 6px 10px rgb(70 7 19 / 25%);
+}
+
+.caja-tapa::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 36px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #d9a840, #ffe7a1, #dfb34f);
+}
+
+.lazo {
+  position: absolute;
+  bottom: 29px;
+  width: 60px;
+  height: 38px;
+  border: 9px solid #f6d477;
+  box-shadow: inset 0 0 8px rgb(255 230 160 / 25%);
+}
+
+.lazo-izquierdo {
+  right: 50%;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(15deg);
+  transform-origin: bottom right;
+}
+
+.lazo-derecho {
+  left: 50%;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-15deg);
+  transform-origin: bottom left;
+}
+
+.lazo-centro {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  z-index: 3;
+  width: 24px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 7px;
+  background: linear-gradient(135deg, #ffe7a1, #d9a840);
+}
+
+.caja-regalo.abierta .caja-resplandor {
+  background: radial-gradient(
+    circle,
+    rgb(255 225 144 / 65%),
+    transparent 70%
+  );
+}
+
+/* Carta */
+
+.carta-navidad {
+  padding: 30px 26px;
+  color: #4b382d;
+  border: 1px solid #eed9ac;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgb(230 190 110 / 18%),
+      transparent 60%
+    ),
+    #fff9ed;
+  box-shadow: 0 14px 35px rgb(0 0 0 / 18%);
+}
+
+.carta-icono {
+  display: inline-block;
+  font-size: 44px;
+}
+
+.carta-navidad .subtitulo {
+  margin-top: 16px;
+  color: #88632c;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+#titulo-carta {
+  margin: 12px 0 24px;
+  color: #8b293c;
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 6vw, 36px);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+#titulo-carta:focus {
+  outline: none;
+}
+
+.carta-texto p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.carta-texto .carta-destacado {
+  margin-top: 26px;
+  padding: 20px 0;
+  border-top: 1px solid #e7d5b4;
+  border-bottom: 1px solid #e7d5b4;
+  color: #8b293c;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.carta-firma {
+  margin: 26px 0;
+  color: #70563e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.carta-firma span {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.boton-deseo {
+  max-width: 100%;
+  margin-top: 4px;
+  color: #fff8e7;
+  background: linear-gradient(135deg, #285b46, #14382d);
+  box-shadow: 0 8px 20px rgb(20 56 45 / 18%);
+}
+
+.boton-deseo:focus-visible {
+  outline-color: #8b293c;
+}
+
+/* Último deseo */
+
+.ultimo-deseo {
+  margin-top: 26px;
+  padding: 26px 18px;
+  border: 1px solid #e8cc8c;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff3d0, #ffefd9);
+  scroll-margin-block: 24px;
+}
+
+.deseo-icono {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 36px;
+}
+
+.ultimo-deseo p {
+  margin: 0 0 16px;
+  color: #70502c;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.ultimo-deseo strong {
+  color: #8b293c;
+  font-size: 18px;
+}
+
+/* Animaciones */
+
+@keyframes brillar {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes abrir-modal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Móviles */
+
+@media (max-width: 480px) {
+  .tarjeta {
+    padding: 32px 20px;
+  }
+
+  .subtitulo {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .arbol {
+    font-size: 80px;
+  }
+
+  .regalo-modal {
+    width: calc(100% - 20px);
+    max-height: calc(100svh - 20px);
+    border-radius: 20px;
+  }
+
+  .regalo-contenido {
+    padding: 62px 14px 18px;
+  }
+
+  .carta-navidad {
+    padding: 26px 18px;
+  }
+
+  .carta-texto p {
+    font-size: 13px;
+  }
+
+  .carta-texto .carta-destacado {
+    font-size: 20px;
+  }
+
+  .escena-regalo {
+    min-height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
